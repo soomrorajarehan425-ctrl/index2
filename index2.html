@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Institute</title>
+<style>
+:root{--bg:#f2f5f7;--ink:#17222b;--muted:#5a6872;--brand:#0f4c4a;--brand-d:#0a3534;--accent:#e4a032;--line:#d5dde2;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+a,.go{color:var(--brand);cursor:pointer}
+.go{text-decoration:underline}
+a:focus-visible,.go:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.site-header{background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+.in{max-width:1080px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font:700 1.3rem Georgia,serif;color:#fff;text-decoration:none}
+nav .go{color:#e6f0ef;text-decoration:none;margin-left:16px;padding:4px 0}
+nav .go:hover{border-bottom:2px solid var(--accent)}
+nav .go.pill{background:var(--accent);color:#17222b;padding:6px 14px;border-radius:999px;font-weight:600}
+.btn{display:block;width:100%;text-align:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:8px}
+.btn:hover{background:var(--brand-d)}
+.btn.auto{display:inline-block;width:auto}
+.btn.alt{background:var(--accent);color:#17222b}
+.rd{position:absolute;opacity:0;pointer-events:none}
+.page{display:none}
+#r-home:checked~main #home{display:block}
+#r-courses:checked~main #courses{display:block}
+#r-admissions:checked~main #admissions{display:block}
+#r-about:checked~main #about{display:block}
+#r-contact:checked~main #contact{display:block}
+#r-signup:checked~main #signup{display:block}
+#r-login:checked~main #login{display:block}
+#r-forgot:checked~main #forgot{display:block}
+#r-terms:checked~main #terms{display:block}
+#r-dashboard:checked~main #dashboard{display:block}
+#r-courses:checked~header nav label[for=r-courses]{border-bottom:2px solid var(--accent)}
+#r-admissions:checked~header nav label[for=r-admissions]{border-bottom:2px solid var(--accent)}
+#r-about:checked~header nav label[for=r-about]{border-bottom:2px solid var(--accent)}
+#r-contact:checked~header nav label[for=r-contact]{border-bottom:2px solid var(--accent)}
+#r-login:checked~header nav label[for=r-login]{border-bottom:2px solid var(--accent)}
+.wrap{max-width:1080px;margin:auto;padding:40px 20px}
+.hero{display:grid;gap:32px;grid-template-columns:1.3fr 1fr;align-items:center;padding-top:64px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem)}
+.hero p,.lead{color:var(--muted);max-width:56ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .panel p{color:var(--muted);margin:.3em 0 0}
+.auth{max-width:480px;margin:auto;padding:40px 20px}
+.notice{background:#fff6e0;border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px;font-size:.9rem;margin:0 0 20px}
+label:not(.go){display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=password],select,textarea{width:100%;padding:11px 12px;border:1px solid #aeb9c0;border-radius:8px;font:inherit;background:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0}
+.check input{margin-top:5px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.alt-link{text-align:center;margin:18px 0 0;color:var(--muted)}
+.two{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}
+.wide{grid-column:1/-1}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.status{display:inline-block;background:#fff6e0;border:1px solid var(--accent);border-radius:999px;padding:2px 12px;font-weight:600}
+.steps,.news{list-style:none;padding:0;margin:14px 0 0}
+.steps li{padding-left:26px;position:relative;margin:8px 0}
+.steps li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--brand)}
+.steps li.done::before{background:var(--brand)}
+.news li{padding:12px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+.news time{display:block;color:var(--muted);font-size:.85rem}
+footer{text-align:center;color:var(--muted);padding:32px 20px;font-size:.9rem}
+.band{background:#e6eef0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.num{font:700 1.4rem Georgia,serif;color:var(--brand)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:#e6eef0}
+.scroll{overflow-x:auto}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:.6em 0 0;color:var(--muted)}
+.foot{background:var(--brand-d);color:#cfe0df;text-align:left;padding:36px 20px 20px}
+.foot .in{align-items:flex-start}
+.foot .go{color:#fff;display:block;margin:4px 0}
+.foot h3{color:#fff;font-size:1rem}
+.foot small{display:block;max-width:1080px;margin:20px auto 0;color:#9fbab8}
+@media(max-width:720px){.hero,.two{grid-template-columns:1fr}.hero{padding-top:32px}nav .go{margin:0 12px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<input type="radio" name="pg" id="r-home" class="rd" tabindex="-1" checked>
+<input type="radio" name="pg" id="r-courses" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-admissions" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-about" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-contact" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-signup" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-login" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-forgot" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-terms" class="rd" tabindex="-1">
+<input type="radio" name="pg" id="r-dashboard" class="rd" tabindex="-1">
+
+<header class="site-header" id="top"><div class="in">
+<label class="go logo" for="r-home" tabindex="0">Meridian Institute</label>
+<nav><label class="go" for="r-home" tabindex="0">Home</label><label class="go" for="r-courses" tabindex="0">Courses</label><label class="go" for="r-admissions" tabindex="0">Admissions</label><label class="go" for="r-about" tabindex="0">About</label><label class="go" for="r-contact" tabindex="0">Contact</label><label class="go" for="r-login" tabindex="0">Login</label><label class="go pill" for="r-signup" tabindex="0">Sign Up</label></nav>
+</div></header>
+
+<main>
+
+<section class="page" id="courses"><div class="wrap">
+<h1>Courses</h1><p class="lead">Four career-focused programs, each built around real projects.</p>
+<div class="grid">
+<div class="panel"><h3>Web Development</h3><p>HTML, CSS, JavaScript and building complete sites. 6 months.</p></div>
+<div class="panel"><h3>Graphic Design</h3><p>Layout, typography, branding and print-ready files. 4 months.</p></div>
+<div class="panel"><h3>Digital Marketing</h3><p>Search, social, email and reading campaign results. 4 months.</p></div>
+<div class="panel"><h3>E-commerce Management</h3><p>Setting up and running an online store. 5 months.</p></div>
+</div>
+<div class="acts"><label class="go btn auto alt" for="r-signup" tabindex="0">Apply now</label></div>
+</div></section>
+
+<section class="page" id="about"><div class="wrap">
+<h1>About Meridian Institute</h1>
+<p class="lead">We teach practical digital skills in small classes. Students leave with a portfolio, not just a certificate.</p>
+<div class="grid">
+<div class="panel"><h3>Small classes</h3><p>Fewer than 20 students per instructor.</p></div>
+<div class="panel"><h3>Project-based</h3><p>Every course ends with a finished, presentable project.</p></div>
+<div class="panel"><h3>Flexible hours</h3><p>Morning and evening batches.</p></div>
+</div>
+<p class="notice" style="margin-top:24px">Sample content for demonstration. Replace with your institute's real details.</p>
+</div></section>
+
+<section class="page" id="contact"><div class="auth">
+<div class="panel"><h1>Contact us</h1>
+<p class="notice">Static demonstration. This form does not send messages.</p>
+<form autocomplete="off">
+<label for="cn">Your name</label><input type="text" id="cn">
+<label for="ce">Email address</label><input type="email" id="ce">
+<label for="cm">Message</label><textarea id="cm" rows="4"></textarea>
+</form>
+<p class="alt-link">Sample address: 12 Example Road, Your City<br>Sample email: info@example.com</p></div>
+</div></section>
+
+<section class="page" id="signup"><div class="auth"><div class="panel">
+<h1>Create your student account</h1>
+<p class="notice">Static demonstration. This page does not create an account, and nothing you type is saved or sent anywhere.</p>
+<form autocomplete="off">
+<label for="n">Full name</label><input type="text" id="n" placeholder="e.g. Ayesha Khan">
+<label for="e">Email address</label><input type="email" id="e" placeholder="name@example.com">
+<label for="p">Phone number</label><input type="tel" id="p" placeholder="+92 300 0000000">
+<label for="pw">Password</label><input type="password" id="pw">
+<label for="cp">Confirm password</label><input type="password" id="cp">
+<label for="c">Select course</label><select id="c"><option>Choose a course</option><option>Web Development</option><option>Graphic Design</option><option>Digital Marketing</option><option>E-commerce Management</option></select>
+<label class="check"><input type="checkbox" id="t"><span>I agree to the Terms and Conditions.</span></label>
+<p style="margin:0 0 16px">Read the <label class="go" for="r-terms" tabindex="0">Terms and Conditions</label> first.</p>
+<label class="go btn" for="r-login" tabindex="0">Create Account</label>
+</form>
+<p class="alt-link">Already a student? <label class="go" for="r-login" tabindex="0">Log in</label></p>
+</div></div></section>
+
+<section class="page" id="login"><div class="auth"><div class="panel">
+<h1>Student login</h1>
+<p class="notice">Static demonstration. No password is checked and no one is signed in. Login simply opens the sample dashboard.</p>
+<form autocomplete="off">
+<label for="le">Email address</label><input type="email" id="le" placeholder="name@example.com">
+<label for="lp">Password</label><input type="password" id="lp">
+<div class="row"><label class="check"><input type="checkbox" id="r"><span>Remember me</span></label><label class="go" for="r-forgot" tabindex="0">Forgot password?</label></div>
+<label class="go btn" for="r-dashboard" tabindex="0">Login</label>
+</form>
+<p class="alt-link">New student? <label class="go" for="r-signup" tabindex="0">Sign up</label></p>
+<p class="alt-link"><label class="go" for="r-home" tabindex="0">Back to homepage</label></p>
+</div></div></section>
+
+<section class="page" id="dashboard"><div class="wrap">
+<p class="notice">Sample data for demonstration only. This is not a real student record.</p>
+<div class="row"><h1>Welcome, Ayesha Khan</h1><label class="go btn auto" for="r-login" tabindex="0">Logout</label></div>
+<div class="two">
+<div class="panel"><h2>Student profile</h2><dl><dt>Name</dt><dd>Ali</dd><dt>Email</dt><dd>ayesha@example.com</dd><dt>Phone</dt><dd>+92 300 0000000</dd><dt>Student ID</dt><dd>DEMO-0001</dd></dl></div>
+<div class="panel"><h2>Selected course</h2><dl><dt>Course</dt><dd>Web Development</dd><dt>Duration</dt><dd>6 months</dd><dt>Intake</dt><dd>January</dd></dl></div>
+<div class="panel"><h2>Admission application</h2><p>Status: <span class="status">Under review</span></p>
+<ul class="steps"><li class="done">Application submitted</li><li class="done">Documents received</li><li>Review by admissions team</li><li>Decision sent by email</li></ul></div>
+<div class="panel"><h2>Announcements</h2><ul class="news"><li><time>Sample date</time>Orientation session for new students.</li><li><time>Sample date</time>Fee payment window opens soon.</li><li><time>Sample date</time>Upload any missing documents before review closes.</li></ul></div>
+<div class="panel"><h2>Documents checklist</h2><ul class="steps"><li class="done">National ID copy</li><li class="done">Recent photo</li><li>Previous certificate</li></ul></div>
+<div class="panel"><h2>Class schedule</h2><dl><dt>Days</dt><dd>Mon, Wed, Fri</dd><dt>Time</dt><dd>6:00 pm to 8:00 pm</dd><dt>Room</dt><dd>Lab 2</dd></dl></div>
+</div>
+</div></section>
+
+<section class="page" id="admissions"><div class="wrap">
+<h1>Admissions</h1><p class="lead">Applying takes four steps. You can follow each one from the Student Portal.</p>
+<div class="grid">
+<div class="panel"><span class="num">1</span><h3>Create an account</h3><p>Sign up with your name, email and phone number.</p></div>
+<div class="panel"><span class="num">2</span><h3>Choose a course</h3><p>Pick the program and intake you want.</p></div>
+<div class="panel"><span class="num">3</span><h3>Submit documents</h3><p>ID, previous certificate and a recent photo.</p></div>
+<div class="panel"><span class="num">4</span><h3>Get a decision</h3><p>The admissions team replies by email.</p></div>
+</div>
+<h2 style="margin-top:36px">Sample fee schedule</h2>
+<div class="scroll"><table><tr><th>Course</th><th>Duration</th><th>Sample fee</th></tr>
+<tr><td>Web Development</td><td>6 months</td><td>PKR 60,000</td></tr>
+<tr><td>Graphic Design</td><td>4 months</td><td>PKR 40,000</td></tr>
+<tr><td>Digital Marketing</td><td>4 months</td><td>PKR 40,000</td></tr>
+<tr><td>E-commerce Management</td><td>5 months</td><td>PKR 50,000</td></tr></table></div>
+<p class="notice" style="margin-top:12px">Sample figures for demonstration. Replace with your real fees.</p>
+<h2 style="margin-top:36px">Frequently asked questions</h2>
+<details><summary>Do I need prior experience?</summary><p>No. Every course starts from the basics.</p></details>
+<details><summary>Can I study part-time?</summary><p>Yes. Morning and evening batches are available.</p></details>
+<details><summary>When does the next intake start?</summary><p>New batches start every January and July.</p></details>
+<details><summary>How do I check my application status?</summary><p>Log in to the Student Portal and open the Admission application panel.</p></details>
+<div class="acts"><label class="go btn auto alt" for="r-signup" tabindex="0">Start your application</label></div>
+</div></section>
+
+<section class="page" id="terms"><div class="auth" style="max-width:720px"><div class="panel">
+<h1>Terms and Conditions</h1>
+<p class="notice">Sample text for demonstration. Replace with your institute's real terms.</p>
+<h3>1. Admission</h3><p>Admission is subject to review of your application and documents.</p>
+<h3>2. Fees</h3><p>Fees must be paid by the date stated in your offer.</p>
+<h3>3. Conduct</h3><p>Students are expected to attend classes and respect staff and classmates.</p>
+<h3>4. Privacy</h3><p>Your details are used only for admission and course administration.</p>
+<p class="alt-link"><label class="go" for="r-signup" tabindex="0">Back to Sign Up</label></p>
+</div></div></section>
+
+<section class="page" id="forgot"><div class="auth"><div class="panel">
+<h1>Reset your password</h1>
+<p class="notice">Static demonstration. No reset email is sent and no password is changed.</p>
+<form autocomplete="off"><label for="fe">Email address</label><input type="email" id="fe" placeholder="name@example.com">
+<p></p><label class="go btn" for="r-login" tabindex="0">Send reset link (demo)</label></form>
+<p class="alt-link"><label class="go" for="r-login" tabindex="0">Back to login</label></p>
+</div></div></section>
+
+<section class="page" id="home">
+<div class="wrap hero">
+<div><h1>Start your next course at Meridian Institute.</h1>
+<p>Browse programs, submit your admission application, and follow its progress from one student portal.</p>
+<div class="acts"><label class="go btn auto alt" for="r-dashboard" tabindex="0">Student Portal</label><label class="go btn auto" for="r-signup" tabindex="0">Create an account</label></div></div>
+<aside class="panel"><h2>Courses open for admission</h2><ul><li>Web Development</li><li>Graphic Design</li><li>Digital Marketing</li><li>E-commerce Management</li></ul><p><label class="go" for="r-courses" tabindex="0">See all courses</label></p></aside>
+</div>
+<div class="band"><div class="wrap">
+<h2>Why study at Meridian</h2>
+<div class="grid">
+<div class="panel"><h3>Small classes</h3><p>Fewer than 20 students per instructor.</p></div>
+<div class="panel"><h3>Real projects</h3><p>Build a portfolio you can show employers and clients.</p></div>
+<div class="panel"><h3>Flexible batches</h3><p>Morning and evening classes to fit your schedule.</p></div>
+<div class="panel"><h3>One student portal</h3><p>Track your application, course and announcements in one place.</p></div>
+</div></div></div>
+<div class="wrap">
+<h2>How admission works</h2>
+<p class="lead">Create an account, choose a course, submit your documents and wait for our decision.</p>
+<div class="acts"><label class="go btn auto" for="r-admissions" tabindex="0">See the full process</label><label class="go btn auto alt" for="r-signup" tabindex="0">Apply now</label></div>
+</div>
+</section>
+
+</main>
+<footer class="foot"><div class="in">
+<div><h3>Meridian Institute</h3>12 Example Road, Your City<br>info@example.com</div>
+<div><h3>Explore</h3><label class="go" for="r-courses" tabindex="0">Courses</label><label class="go" for="r-admissions" tabindex="0">Admissions</label><label class="go" for="r-about" tabindex="0">About</label><label class="go" for="r-contact" tabindex="0">Contact</label></div>
+<div><h3>Students</h3><label class="go" for="r-login" tabindex="0">Login</label><label class="go" for="r-signup" tabindex="0">Sign Up</label><label class="go" for="r-dashboard" tabindex="0">Student Portal</label><label class="go" for="r-terms" tabindex="0">Terms and Conditions</label></div>
+</div><small>Demonstration website. Sample content only. No accounts are created and no data is stored.</small></footer>
+</body>
+</html>
